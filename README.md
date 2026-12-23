@@ -8,13 +8,36 @@ ledwall drives WLED LED matrix panels (built for the Apollo M-1, 64x64) from a D
 - Flashes alerts from Hubitat, such as the doorbell
 - Turns the panel off during sleep hours
 
-Status: early skeleton. Nothing works yet; the first milestone is still photos from Immich on one panel.
+Status: version 0.1.0 shows photos from one Immich album on each panel, shows the guest Wi-Fi QR code on request, and has a small web page. The schedule, animations, Spotify and Hubitat alerts come next.
 
 ## How it works
 
 One Python process decides what each panel shows. Photos, the QR code and alerts are drawn by ledwall and streamed to WLED over DDP. Animations, music and sleep are WLED's own presets, switched through WLED's JSON API.
 
 Priority, highest first: alert, guest QR, Spotify, manual mode, schedule.
+
+## Web page and API
+
+The page at `http://NAS_ADDRESS:8080` has buttons for the QR code, next photo, pause and resume. The same actions are plain HTTP calls, for Hubitat or a phone shortcut. Each takes an optional `panel=` name; without it, every panel reacts.
+
+```
+POST /api/qr?seconds=60      show the guest Wi-Fi QR (default from settings)
+POST /api/qr/hide            go back to photos now
+POST /api/next               next photo
+POST /api/pause              keep the current photo
+POST /api/resume             carry on with the slideshow
+GET  /api/status             what each panel shows now
+GET  /healthz                quick health check
+```
+
+## Trying it without Docker
+
+```
+pip install .
+LEDWALL_CONFIG=./config/config.yaml python -m ledwall
+```
+
+Set `IMMICH_API_KEY`, `GUEST_WIFI_SSID` and `GUEST_WIFI_PASSWORD` in the shell first, and set `cache_dir` in the settings to a folder you can write to.
 
 ## Running it
 

@@ -2,6 +2,8 @@
 # Secrets come from secrets.env through the ${...} placeholders.
 timezone: America/Los_Angeles
 
+cache_dir: /cache          # shrunk photos are kept here
+
 immich:
   url: http://NAS_ADDRESS:2283
   api_key: ${IMMICH_API_KEY}
@@ -40,6 +42,7 @@ qr:
   layout: auto            # split on 128x64, full on 64x64
   ssid: ${GUEST_WIFI_SSID}
   password: ${GUEST_WIFI_PASSWORD}
+  security: WPA           # WPA covers WPA2 and WPA3 too
 
 alerts:
   seconds: 60

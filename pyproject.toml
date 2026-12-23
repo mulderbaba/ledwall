@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ledwall"
-version = "0.0.0"
+version = "0.1.0"
 description = "Drive WLED LED matrix panels with Immich photos, animations, a guest Wi-Fi QR and Hubitat alerts."
 readme = "README.md"
 license = {text = "MIT"}
