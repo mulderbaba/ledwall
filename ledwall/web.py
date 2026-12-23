@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 
 from . import __version__
+from .icons import ICONS
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -23,6 +26,13 @@ PAGE = """<!doctype html>
  <button onclick="post('/api/next')">Next photo</button>
  <button onclick="post('/api/pause')">Pause</button>
  <button onclick="post('/api/resume')">Resume</button>
+</p>
+<p>
+ <button onclick="post('/api/mode/photos')">Photos</button>
+ <button onclick="post('/api/mode/animations')">Animations</button>
+ <button onclick="post('/api/mode/off')">Off</button>
+ <button onclick="post('/api/mode/auto')">Back to schedule</button>
+ <button onclick="post('/api/alert?icon=doorbell')">Test alert</button>
 </p>
 <pre id="status">loading...</pre>
 <script>
@@ -75,6 +85,24 @@ def create_app(panels: dict) -> FastAPI:
         selected = pick(panel)
         for p in selected:
             p.hide_qr()
+        return report(selected)
+
+    @app.post("/api/alert")
+    def alert(icon: str = "info", seconds: float | None = None, panel: str | None = None) -> dict:
+        if icon not in ICONS:
+            raise HTTPException(422, f"icon must be one of {', '.join(ICONS)}")
+        if seconds is not None and not 1 <= seconds <= 3600:
+            raise HTTPException(422, "seconds must be between 1 and 3600")
+        selected = pick(panel)
+        for p in selected:
+            p.show_alert(icon, seconds)
+        return report(selected)
+
+    @app.post("/api/mode/{mode}")
+    def set_mode(mode: Literal["photos", "animations", "off", "auto"], panel: str | None = None) -> dict:
+        selected = pick(panel)
+        for p in selected:
+            p.set_manual(mode)
         return report(selected)
 
     @app.post("/api/next")

@@ -107,6 +107,18 @@ def test_immich_failure_is_reported_and_retried():
     photos.fail = True
     tick(panel)
     assert sender.frames == [] and "immich down" in panel.status()["last_error"]
+    calls = []
+    original = photos.next_image
+
+    async def counting():
+        calls.append(1)
+        return await original()
+
+    photos.next_image = counting
+    clock.now += 10
+    tick(panel)
+    assert calls == []          # waits 30 seconds before asking Immich again
+    photos.next_image = original
     photos.fail = False
     clock.now += 31
     tick(panel)

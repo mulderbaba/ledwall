@@ -26,6 +26,12 @@ class StubPanel:
     def resume(self):
         self.calls.append(("resume",))
 
+    def show_alert(self, icon="info", seconds=None):
+        self.calls.append(("alert", icon, seconds))
+
+    def set_manual(self, mode):
+        self.calls.append(("mode", mode))
+
 
 def client():
     panels = {"living-room": StubPanel("living-room"), "office": StubPanel("office")}
@@ -58,3 +64,13 @@ def test_pause_resume_next():
     for path in ("/api/pause", "/api/resume", "/api/next", "/api/qr/hide"):
         assert c.post(path + "?panel=office").status_code == 200
     assert panels["office"].calls == [("pause",), ("resume",), ("next",), ("hide",)]
+
+
+def test_alert_and_modes():
+    c, panels = client()
+    assert c.post("/api/alert?icon=doorbell&panel=office").status_code == 200
+    assert panels["office"].calls[-1] == ("alert", "doorbell", None)
+    assert c.post("/api/alert?icon=fireworks").status_code == 422
+    assert c.post("/api/mode/animations?panel=office").status_code == 200
+    assert panels["office"].calls[-1] == ("mode", "animations")
+    assert c.post("/api/mode/disco").status_code == 422

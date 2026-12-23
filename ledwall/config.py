@@ -67,12 +67,49 @@ class WebSettings(_Model):
     port: int = 8080
 
 
+_TIME = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
+Mode = Literal["photos", "animations", "sleep"]
+
+
+class Slot(_Model):
+    """One part of the day, e.g. 09:00 to 15:00 photos. 22:00 to 09:00 runs past midnight."""
+
+    start: str = Field(alias="from")
+    end: str = Field(alias="to")
+    mode: Mode
+
+    @field_validator("start", "end")
+    @classmethod
+    def _hhmm(cls, v: str) -> str:
+        if not _TIME.match(str(v)):
+            raise ValueError(f"use HH:MM for times, not {v!r}")
+        return v
+
+    def minutes(self) -> tuple[int, int]:
+        return _minutes(self.start), _minutes(self.end)
+
+
+def _minutes(hhmm: str) -> int:
+    h, m = hhmm.split(":")
+    return int(h) * 60 + int(m)
+
+
+class ScheduleSettings(_Model):
+    weekdays: list[Slot] = []
+    weekends: list[Slot] | Literal["same_as_weekdays"] = "same_as_weekdays"
+    default: Mode = "photos"
+
+
 class PanelSettings(_Model):
     host: str
     width: int = Field(64, ge=8, le=512)
     height: int = Field(64, ge=8, le=512)
     brightness: int = Field(120, ge=1, le=255)
     ddp_port: int = 4048
+    animation_playlist: int | None = None   # WLED playlist or preset number
+    music_preset: int | None = None         # audio-reactive WLED preset
+    react_to_spotify: bool = True
+    schedule: ScheduleSettings = ScheduleSettings()
 
 
 class QrSettings(_Model):
@@ -84,12 +121,33 @@ class QrSettings(_Model):
     _seconds = field_validator("seconds", mode="before")(parse_duration)
 
 
+class SpotifySettings(_Model):
+    enabled: bool = False
+    client_id: str = ""
+    client_secret: str = ""
+    token_file: str = "/config/spotify-token.json"
+    check_every: float = 3.0
+    stop_after: float = 60.0
+    wake_from_sleep: bool = False
+
+    _durations = field_validator("check_every", "stop_after", mode="before")(parse_duration)
+
+
+class AlertSettings(_Model):
+    seconds: float = 60.0
+    wake_from_sleep: bool = False
+
+    _seconds = field_validator("seconds", mode="before")(parse_duration)
+
+
 class Settings(_Model):
     timezone: str = "UTC"
     immich: ImmichSettings
     web: WebSettings = WebSettings()
     panels: dict[str, PanelSettings]
     qr: QrSettings = QrSettings()
+    spotify: SpotifySettings = SpotifySettings()
+    alerts: AlertSettings = AlertSettings()
     cache_dir: str = "/cache"
 
     @field_validator("panels")
