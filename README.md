@@ -64,7 +64,7 @@ Set `IMMICH_API_KEY`, `GUEST_WIFI_SSID` and `GUEST_WIFI_PASSWORD` in the shell f
 2. Rename them to `docker-compose.yml`, `config/config.yaml` and `config/secrets.env`, and fill in your own values.
 3. Deploy the Compose project. The web page opens at `http://NAS_ADDRESS:8080`.
 
-Images are published to `ghcr.io/mulderbaba/ledwall` for `linux/amd64`. Pin a version such as `0.1.0` rather than `latest`.
+Images are published to `ghcr.io/mulderbaba/ledwall` for `linux/amd64`. Pin a version such as `0.2.0` rather than `latest`.
 
 ## Secrets
 
@@ -72,7 +72,7 @@ Never commit real settings. `config.yaml`, `secrets.env` and any `.env` file are
 
 ## Releases
 
-Tag a version (`v0.1.0`) and push the tag. The release workflow builds the image and publishes it to GitHub Container Registry with the version and `latest` tags.
+Tag a version (`v0.2.0`) and push the tag. The release workflow builds the image and publishes it to GitHub Container Registry with the version and `latest` tags.
 
 ## License
 
