@@ -1,0 +1,13 @@
+# Copy to docker-compose.yml in the project folder on the NAS.
+services:
+  ledwall:
+    image: ghcr.io/mulderbaba/ledwall:0.1.0
+    container_name: ledwall
+    restart: unless-stopped
+    network_mode: host        # DDP reaches the panels directly; web page on port 8080
+    environment:
+      TZ: America/Los_Angeles
+    env_file: ./config/secrets.env
+    volumes:
+      - ./config:/config      # config.yaml, secrets.env, Spotify token
+      - ./cache:/cache        # shrunk photos

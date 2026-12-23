@@ -1,0 +1,18 @@
+# Keep settings, secrets and local data out of the image
+config.yaml
+config/
+secrets.env
+*.env
+spotify-token.json
+*.token
+cache/
+
+.git/
+.github/
+tests/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+docker-compose*.yml

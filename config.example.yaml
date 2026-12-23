@@ -1,0 +1,46 @@
+# Copy to config/config.yaml on the NAS and fill in your own values.
+# Secrets come from secrets.env through the ${...} placeholders.
+timezone: America/Los_Angeles
+
+immich:
+  url: http://NAS_ADDRESS:2283
+  api_key: ${IMMICH_API_KEY}
+  album: LED wall
+  order: shuffle          # or: in_order
+  interval: 3m
+
+web:
+  port: 8080
+
+panels:
+  living-room:
+    host: WLED_ADDRESS
+    width: 64
+    height: 64
+    brightness: 120
+    animation_playlist: 1   # WLED playlist number
+    music_preset: 10        # audio-reactive WLED preset
+    schedule:
+      weekdays:
+        - {from: "09:00", to: "15:00", mode: photos}
+        - {from: "15:00", to: "17:00", mode: animations}
+        - {from: "17:00", to: "22:00", mode: photos}
+        - {from: "22:00", to: "09:00", mode: sleep}
+      weekends: same_as_weekdays
+
+spotify:
+  enabled: false
+  check_every: 3s
+  stop_after: 60s
+  wake_from_sleep: false
+  cover_flash: 5s
+
+qr:
+  seconds: 60
+  layout: auto            # split on 128x64, full on 64x64
+  ssid: ${GUEST_WIFI_SSID}
+  password: ${GUEST_WIFI_PASSWORD}
+
+alerts:
+  seconds: 60
+  wake_from_sleep: false

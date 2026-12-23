@@ -1,0 +1,21 @@
+# Real settings and secrets never go into git
+config.yaml
+config/
+secrets.env
+*.env
+!*.example.env
+spotify-token.json
+*.token
+
+# Local data
+cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
