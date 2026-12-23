@@ -1,4 +1,4 @@
-"""Talks to WLED's JSON API: power and brightness for now."""
+"""Talks to WLED's JSON API: power, brightness, presets and playlists."""
 
 from __future__ import annotations
 
@@ -19,3 +19,13 @@ class WledClient:
         if brightness is not None:
             state["bri"] = brightness
         await self.set_state(**state)
+
+    async def play(self, preset: int, brightness: int | None = None) -> None:
+        """Leave live mode and run a WLED preset or playlist by number."""
+        state: dict = {"on": True, "live": False, "ps": preset}
+        if brightness is not None:
+            state["bri"] = brightness
+        await self.set_state(**state)
+
+    async def sleep(self) -> None:
+        await self.set_state(on=False, live=False)

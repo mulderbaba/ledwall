@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_version_and_priority():
-    assert ledwall.__version__ == "0.1.0"
+    assert ledwall.__version__ == "0.2.0"
     assert ledwall.PRIORITY[0] == "alert"
 
 

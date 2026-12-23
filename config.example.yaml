@@ -22,6 +22,7 @@ panels:
     brightness: 120
     animation_playlist: 1   # WLED playlist number
     music_preset: 10        # audio-reactive WLED preset
+    react_to_spotify: true
     schedule:
       weekdays:
         - {from: "09:00", to: "15:00", mode: photos}
@@ -31,11 +32,13 @@ panels:
       weekends: same_as_weekdays
 
 spotify:
-  enabled: false
+  enabled: false          # turn on after running the sign-in helper once
+  client_id: ${SPOTIFY_CLIENT_ID}
+  client_secret: ${SPOTIFY_CLIENT_SECRET}
+  token_file: /config/spotify-token.json
   check_every: 3s
   stop_after: 60s
   wake_from_sleep: false
-  cover_flash: 5s
 
 qr:
   seconds: 60

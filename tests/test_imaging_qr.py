@@ -31,3 +31,11 @@ def test_qr_needs_a_network_name():
 def test_qr_too_big_for_tiny_panel():
     with pytest.raises(ValueError):
         wifi_qr_frame("guest-net", "example-only", "WPA", 16, 16)
+
+
+def test_alert_icons_draw_at_panel_size():
+    from ledwall.icons import ICONS, alert_frame
+    for icon in ICONS + ("unknown",):
+        frame = alert_frame(icon, 64, 64)
+        assert frame.size == (64, 64)
+        assert len(frame.getcolors()) > 1
